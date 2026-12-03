@@ -1,24 +1,34 @@
 #!/usr/bin/env bash
 #
 # Writes `code=true` to $GITHUB_OUTPUT when the change touches a file that
-# matches none of the docs patterns, and `code=false` when every changed file
-# is docs. When the file list is unknown, it assumes code.
+# matches a code pattern or no docs pattern, and `code=false` when every
+# changed file is docs. When the file list is unknown, it assumes code.
 #
 # Env: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_OUTPUT, EVENT, PR, BEFORE, AFTER,
-#      DOCS_PATTERNS (newline-separated shell `case` globs).
+#      DOCS_PATTERNS, CODE_PATTERNS (shell `case` globs separated by spaces
+#      or newlines; code wins over docs).
 set -euo pipefail
 
-is_docs() {
+# Globs stay literal in loops (`set -f`) and match ignoring case.
+set -f
+shopt -s nocasematch
+
+# Usage: matches FILE PATTERNS. True when FILE matches any of the globs in
+# PATTERNS, separated by spaces or newlines.
+matches() {
   local pattern
-  while IFS= read -r pattern; do
-    pattern="${pattern#"${pattern%%[![:space:]]*}"}"
-    pattern="${pattern%"${pattern##*[![:space:]]}"}"
-    [ -z "$pattern" ] && continue
+  # Unquoted on purpose: split the list into globs.
+  # shellcheck disable=SC2086
+  for pattern in $2; do
     # Unquoted on purpose: the pattern is a glob.
     # shellcheck disable=SC2254
     case "$1" in $pattern) return 0 ;; esac
-  done <<< "$DOCS_PATTERNS"
+  done
   return 1
+}
+
+is_docs() {
+  ! matches "$1" "${CODE_PATTERNS:-}" && matches "$1" "$DOCS_PATTERNS"
 }
 
 changed_files() {

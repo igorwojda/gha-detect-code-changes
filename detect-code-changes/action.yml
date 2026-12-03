@@ -6,13 +6,31 @@ description: >
 
 inputs:
   docs-patterns:
-    description: Newline-separated shell globs of docs files (`*` also matches `/`).
+    description: >
+      Shell globs of docs files, separated by spaces or newlines. `*` also
+      matches `/`, matching ignores case.
     default: |
-      *.md
-      docs/*
-      .claude/*
-      assets/*
-      LICENSE
+      *.md *.mdx *.markdown *.rst *.adoc *.asciidoc *.txt *.org *.textile
+      *.rtf *.pdf *.doc *.docx *.odt *.pages *.epub
+      docs/* doc/* documentation/* assets/* .claude/*
+      fastlane/metadata/* fastlane/screenshots/*
+      .github/ISSUE_TEMPLATE/* .github/DISCUSSION_TEMPLATE/*
+      .github/PULL_REQUEST_TEMPLATE* .github/FUNDING.yml
+      LICENSE* LICENCE* COPYING* NOTICE* AUTHORS* CONTRIBUTORS*
+      CHANGELOG* CHANGES* HISTORY* *CODEOWNERS .mailmap
+  code-patterns:
+    description: >
+      Shell globs of code files, separated by spaces or newlines. A file that
+      matches wins over `docs-patterns` (for example `docs/conf.py`). Files
+      that match neither list also count as code.
+    default: |
+      *.kt *.kts *.java *.scala *.groovy *.gradle *.clj
+      *.swift *.m *.mm *.h *.c *.cc *.cpp *.hpp *.xcconfig *.pbxproj
+      *.storyboard *.xib *.plist *.xml *.dart
+      *.js *.jsx *.mjs *.cjs *.ts *.tsx *.vue *.svelte *.html *.css *.scss
+      *.py *.go *.rs *.rb *.erb *.php *.cs *.fs *.ex *.exs *.lua
+      *.sql *.proto *.graphql *.gql *.sh *.bash *.zsh *.ps1 *.tf
+      requirements*.txt */requirements*.txt CMakeLists.txt */CMakeLists.txt
   token:
     description: Token used to list the changed files.
     default: ${{ github.token }}
@@ -31,6 +49,7 @@ runs:
       env:
         GH_TOKEN: ${{ inputs.token }}
         DOCS_PATTERNS: ${{ inputs.docs-patterns }}
+        CODE_PATTERNS: ${{ inputs.code-patterns }}
         EVENT: ${{ github.event_name }}
         PR: ${{ github.event.pull_request.number }}
         BEFORE: ${{ github.event.before }}
