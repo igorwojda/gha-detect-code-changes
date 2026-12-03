@@ -1,4 +1,4 @@
-# detect-code-changes
+# gha-detect-code-changes
 
 GitHub Action that detects whether a push or pull request changes code or only docs.
 
@@ -15,7 +15,7 @@ jobs:
       code: ${{ steps.diff.outputs.code }}
     steps:
       - id: diff
-        uses: igorwojda/detect-code-changes@v1
+        uses: igorwojda/gha-detect-code-changes@v1
         # with:
         #   docs-patterns: |
         #     *.md docs/*
