@@ -1,10 +1,8 @@
-# gha-detect-code-changes
+# detect-code-changes
 
 GitHub Action that detects whether a push or pull request changes code or only docs.
 
-## Actions
-
-### [detect-code-changes](detect-code-changes)
+## Usage
 
 Outputs `code=false` when a push or pull request changes only docs, so later jobs can skip build and tests. Skip jobs with `if:` instead of `paths-ignore`: a skipped job passes a required check, a workflow that never ran leaves the PR waiting.
 
@@ -17,7 +15,7 @@ jobs:
       code: ${{ steps.diff.outputs.code }}
     steps:
       - id: diff
-        uses: igorwojda/gha-detect-code-changes/detect-code-changes@v1
+        uses: igorwojda/detect-code-changes@v1
         # with:
         #   docs-patterns: |
         #     *.md docs/*
@@ -31,7 +29,7 @@ jobs:
 
 | Input | Default | |
 |---|---|---|
-| `docs-patterns` | Text docs (`*.md`, `*.rst`, `*.adoc`, `*.txt`, `*.pdf`, ...), `docs/*`, `assets/*`, `.claude/*`, store metadata in `fastlane/metadata/*`, GitHub issue templates, `LICENSE*`, `CHANGELOG*`, `CODEOWNERS`. See [action.yml](detect-code-changes/action.yml). | Shell globs separated by spaces or newlines. `*` also matches `/`, case is ignored. |
+| `docs-patterns` | Text docs (`*.md`, `*.rst`, `*.adoc`, `*.txt`, `*.pdf`, ...), `docs/*`, `assets/*`, `.claude/*`, store metadata in `fastlane/metadata/*`, GitHub issue templates, `LICENSE*`, `CHANGELOG*`, `CODEOWNERS`. See [action.yml](action.yml). | Shell globs separated by spaces or newlines. `*` also matches `/`, case is ignored. |
 | `code-patterns` | Source files of JVM/Android, Apple, Flutter, web/JS/TS, Python, Go, Rust, Ruby, PHP, .NET, Elixir, SQL, shell, Terraform, plus `requirements*.txt` and `CMakeLists.txt`. | Same format. Wins over `docs-patterns`, so `docs/conf.py` counts as code. |
 | `token` | `github.token` | Needs `contents: read` and `pull-requests: read`. |
 
