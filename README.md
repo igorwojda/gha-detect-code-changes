@@ -1,6 +1,6 @@
-# github-actions
+# gha-detect-code-changes
 
-Reusable GitHub Actions and workflows shared across my repositories.
+GitHub Action that detects whether a push or pull request changes code or only docs.
 
 ## Actions
 
@@ -17,7 +17,7 @@ jobs:
       code: ${{ steps.diff.outputs.code }}
     steps:
       - id: diff
-        uses: igorwojda/github-actions/detect-code-changes@v1
+        uses: igorwojda/gha-detect-code-changes/detect-code-changes@v1
         # with:
         #   docs-patterns: |
         #     *.md docs/*
