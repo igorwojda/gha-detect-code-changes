@@ -20,8 +20,9 @@ jobs:
         uses: igorwojda/github-actions/detect-code-changes@v1
         # with:
         #   docs-patterns: |
-        #     *.md
-        #     docs/*
+        #     *.md docs/*
+        #   code-patterns: |
+        #     *.kt *.swift
 
   build:
     needs: changes
@@ -30,10 +31,11 @@ jobs:
 
 | Input | Default | |
 |---|---|---|
-| `docs-patterns` | `*.md`, `docs/*`, `.claude/*`, `assets/*`, `LICENSE` | Newline-separated shell globs (`*` also matches `/`). |
+| `docs-patterns` | Text docs (`*.md`, `*.rst`, `*.adoc`, `*.txt`, `*.pdf`, ...), `docs/*`, `assets/*`, `.claude/*`, store metadata in `fastlane/metadata/*`, GitHub issue templates, `LICENSE*`, `CHANGELOG*`, `CODEOWNERS`. See [action.yml](detect-code-changes/action.yml). | Shell globs separated by spaces or newlines. `*` also matches `/`, case is ignored. |
+| `code-patterns` | Source files of JVM/Android, Apple, Flutter, web/JS/TS, Python, Go, Rust, Ruby, PHP, .NET, Elixir, SQL, shell, Terraform, plus `requirements*.txt` and `CMakeLists.txt`. | Same format. Wins over `docs-patterns`, so `docs/conf.py` counts as code. |
 | `token` | `github.token` | Needs `contents: read` and `pull-requests: read`. |
 
-Assumes code changed when the file list is unknown: manual run, new branch, or a push over 300 files.
+Files matching neither list count as code. Assumes code changed when the file list is unknown: manual run, new branch, or a push over 300 files.
 
 ## License
 
