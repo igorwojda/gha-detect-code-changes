@@ -37,6 +37,10 @@ jobs:
 
 Files matching neither list count as code. Assumes code changed when the file list is unknown: manual run, new branch, or a push over 300 files.
 
+## Versioning
+
+Every merge to `main` publishes a patch release (`v1.0.1`, `v1.0.2`, ...) and moves the major tag `v1` to it. Pin `@v1` for updates, or a full version to freeze. For a new major or minor, push a tag like `v2.0.0` by hand; the next merge bumps from it.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
