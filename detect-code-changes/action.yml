@@ -1,0 +1,38 @@
+name: Detect code changes
+description: >
+  Outputs `code=false` when a push or pull request changes only docs, so later
+  jobs can skip build and tests. Assumes code changed when the file list is
+  unknown (manual run, new branch, over 300 files in a push).
+
+inputs:
+  docs-patterns:
+    description: Newline-separated shell globs of docs files (`*` also matches `/`).
+    default: |
+      *.md
+      docs/*
+      .claude/*
+      assets/*
+      LICENSE
+  token:
+    description: Token used to list the changed files.
+    default: ${{ github.token }}
+
+outputs:
+  code:
+    description: "`true` when any changed file is not docs, else `false`."
+    value: ${{ steps.diff.outputs.code }}
+
+runs:
+  using: composite
+  steps:
+    - name: List changed files
+      id: diff
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        DOCS_PATTERNS: ${{ inputs.docs-patterns }}
+        EVENT: ${{ github.event_name }}
+        PR: ${{ github.event.pull_request.number }}
+        BEFORE: ${{ github.event.before }}
+        AFTER: ${{ github.sha }}
+      run: "$GITHUB_ACTION_PATH/detect-code-changes.sh"
