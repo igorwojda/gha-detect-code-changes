@@ -41,4 +41,4 @@ Every merge to `main` publishes a patch release (`v1.0.1`, `v1.0.2`, ...) and mo
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+GPL-3.0-or-later. See [LICENSE](LICENSE).
