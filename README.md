@@ -37,7 +37,9 @@ Files matching neither list count as code. A renamed file counts under both its 
 
 ## Versioning
 
-Every merge to `main` publishes a patch release (`v1.0.1`, `v1.0.2`, ...) and moves the major tag `v1` to it. Pin `@v1` for updates, or a full version to freeze. For a new major or minor, push a tag like `v2.0.0` by hand; the next merge bumps from it.
+Every merge to `dev` publishes a new patch release. After publication, the
+workflow advances `main` to the exact versioned commit. Use `@v1` for updates
+within that major version, or pin the full commit SHA for a fixed version.
 
 ## License
 
