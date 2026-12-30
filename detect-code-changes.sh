@@ -32,17 +32,23 @@ is_docs() {
 }
 
 changed_files() {
+  local files limit
+  # One line per file: its name and, for a rename, a tab and the old name.
+  local names='[.filename, (.previous_filename // empty)] | @tsv'
   if [ "$EVENT" = pull_request ] || [ "$EVENT" = pull_request_target ]; then
-    gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename'
+    limit=3000
+    files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq ".[] | $names") || return 1
   elif [ "$EVENT" = push ] && [[ ! "$BEFORE" =~ ^0+$ ]]; then
-    local files
-    files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$AFTER" --jq '.files[].filename')
-    # The compare API lists at most 300 files: past that, the list is unknown.
-    if [ "$(grep -c . <<< "$files")" -lt 300 ]; then
-      echo "$files"
-    fi
+    limit=300
+    files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$AFTER" --jq ".files[] | $names") || return 1
+  else
+    # Manual run or new branch: the list is unknown.
+    return 0
   fi
-  # Manual run or new branch: the list is unknown.
+  # The API lists at most $limit files: from there on, the list is unknown.
+  if [ "$(grep -c . <<< "$files")" -lt "$limit" ]; then
+    tr '\t' '\n' <<< "$files"
+  fi
 }
 
 if ! files=$(changed_files); then

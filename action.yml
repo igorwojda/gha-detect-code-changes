@@ -2,7 +2,8 @@ name: Detect code changes
 description: >
   Outputs `code=false` when a push or pull request changes only docs, so later
   jobs can skip build and tests. Assumes code changed when the file list is
-  unknown (manual run, new branch, over 300 files in a push).
+  unknown (manual run, new branch, at least 300 files in a push or 3000 in a
+  pull request).
 
 inputs:
   docs-patterns:
