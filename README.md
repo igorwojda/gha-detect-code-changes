@@ -33,7 +33,7 @@ jobs:
 | `code-patterns` | Source files of JVM/Android, Apple, Flutter, web/JS/TS, Python, Go, Rust, Ruby, PHP, .NET, Elixir, SQL, shell, Terraform, plus `requirements*.txt` and `CMakeLists.txt`. | Same format. Wins over `docs-patterns`, so `docs/conf.py` counts as code. |
 | `token` | `github.token` | Needs `contents: read` and `pull-requests: read`. |
 
-Files matching neither list count as code. Assumes code changed when the file list is unknown: manual run, new branch, or a push over 300 files.
+Files matching neither list count as code. A renamed file counts under both its old and its new name. Assumes code changed when the file list is unknown: manual run, new branch, or a change that reaches the GitHub API limit (300 files in a push, 3000 in a pull request).
 
 ## Versioning
 
