@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    branches: [main]
+    branches: [dev]
 
 concurrency:
   group: release
@@ -10,6 +10,7 @@ concurrency:
 
 permissions:
   contents: write
+  statuses: write
 
 jobs:
   release:
@@ -25,3 +26,8 @@ jobs:
         with:
           tag: ${{ steps.version.outputs.tag }}
           move-major-tag: true
+
+      - name: Promote published tag
+        uses: igorwojda/gha-release/promote@968a1520a3275b0c89de820ba7619ba0707a412c # v1.0.6
+        with:
+          tag: ${{ steps.version.outputs.tag }}
